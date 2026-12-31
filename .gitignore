@@ -1,0 +1,12 @@
+# local working files (root-level only)
+/logs/
+/backup-*/
+/mtkclient/
+/super.bin
+/preloader_raw.img
+/update-20260409-1113.zip
+/preloader_boot1.bin
+__pycache__/
+*.pyc
+*.log
+*.part
