@@ -48,5 +48,5 @@ preloader 不在 GPT 里：`preloader_a` 对应 `/dev/block/mmcblk0boot0`，`pre
 
 这些是 2026-12-31 实机只读导出的分区，`userdata` 按 `--skip=userdata` 跳过了，`preloader_boot1.bin` 是从 boot1 单独读的。
 
-Release 里只放了 `boot`、`recovery` 和 preloader；`super` 等其余镜像没有公开上传。想要的话按 `README.md` 和 `docs/mtkclient.md` 从自己的机器上导。哪些分区是设备自己的数据、为什么没导，`docs/verification.md` 里有写。
+Release 里只放了 `boot`、`recovery`、`lk` 和 preloader；`super` 等其余镜像没有公开上传。想要的话按 `README.md` 和 `docs/mtkclient.md` 从自己的机器上导。哪些分区是设备自己的数据、为什么没导，`docs/verification.md` 里有写。
 

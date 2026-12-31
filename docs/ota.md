@@ -188,5 +188,5 @@ tar -xf update-20260409-1113.zip preloader_raw.img preloader_emmc.img preloader_
 ## 留个底
 
 - 这是 20251218_1820 到 20260409_1113 的增量包，别的版本的系统别拿它刷。
-- 包里的 boot、md1img 只有补丁，system/vendor/product 也只有增量补丁。完整镜像里 `boot`、`recovery` 和 preloader 放在 Release 里；`super` 等其它是实机只读备份的，没公开上传；校验记录在 `docs/verification.md`。
+- 包里的 boot、md1img 只有补丁，system/vendor/product 也只有增量补丁。完整镜像里 `boot`、`recovery`、`lk` 和 preloader 放在 Release 里；`super` 等其它是实机只读备份的，没公开上传；校验记录在 `docs/verification.md`。
 - 请求里带 IMEI 和 utdid，自己抓包的话别公开响应内容。这里的文档都脱敏了。
