@@ -187,3 +187,5 @@ python mtk.py --preloader=preloader_raw.img script backup.script
 这个仓库的文档和脚本（README、docs、scripts）用 GPL-3.0，© 2026 XingXuanGENE，全文见 `LICENSE`。`patches/` 下的三个文件来自 bkerler/mtkclient，改过，也按 GPL-3.0（见 `patches/LICENSE`）。
 
 固件和 OTA 包不适用这个许可，版权归原厂，见 `NOTICE.md`。
+
+本仓库由 DSH（DeepSeek Harness）辅助制作（资料整理、脚本、文档）
