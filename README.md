@@ -1,8 +1,10 @@
 # IVMI S17 Pro mini（S17Promini）固件获取与 BROM 指南
 
+> **本仓库由 DSH（DeepSeek Harness）辅助制作（资料整理、脚本、文档）**
+
 这台小手机是 IVMI 的 S17 Pro mini，系统里的产品名是 S17Promini，联发科 MT6765，Android 12。它的系统固件没有公开过；官方 OTA 包是从系统自带的更新服务器里套出来的，完整分区是用 BROM + mtkclient 从实机只读备份的。
 
-这里记的是整个过程、要用到的脚本，以及官方 OTA 包的下载方式。**固件文件本身不在这个仓库里**，按下面的链接自己下。
+这里记的是整个过程、要用到的脚本，以及固件从哪下。仓库正文里没有固件文件；Release 里只放了 boot、recovery 和 preloader（见下面），其余镜像按提到的方法自己从实机导。
 
 用 mtkclient 连它要带匹配的 preloader（从 OTA 包里解出来的 `preloader_raw.img`）。不带的话会卡在 DA2 不动，手机黑屏，只能等电池耗完。我们前两次就是这么卡住的，一次等了十几小时，一次等了差不多 28 小时。带上以后 `printgpt` 和全量备份都能正常跑完。
 
@@ -187,5 +189,3 @@ python mtk.py --preloader=preloader_raw.img script backup.script
 这个仓库的文档和脚本（README、docs、scripts）用 GPL-3.0，© 2026 XingXuanGENE，全文见 `LICENSE`。`patches/` 下的三个文件来自 bkerler/mtkclient，改过，也按 GPL-3.0（见 `patches/LICENSE`）。
 
 固件和 OTA 包不适用这个许可，版权归原厂，见 `NOTICE.md`。
-
-本仓库由 DSH（DeepSeek Harness）辅助制作（资料整理、脚本、文档）
