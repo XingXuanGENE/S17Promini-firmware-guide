@@ -135,7 +135,6 @@ Reset command was sent. Disconnect usb cable to power off.
 
 ## 别做的事
 
-- BL 锁着，拿全原厂备份之前别解锁也别回锁。
 - 别拿别的机型或别的系统版本的 preloader 去试，EMI 不对可能又卡一次。
 - 先 `printgpt` 确认 preloader 生效，再跑 `run_dump.ps1`。
 
