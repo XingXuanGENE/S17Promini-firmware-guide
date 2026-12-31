@@ -29,7 +29,20 @@ tar -xf update-20260409-1113.zip preloader_raw.img
 
 `preloader_raw.img` 235,688 字节，SHA-256 是 `884b5bba989fcd26a0d5b134926635f8cc1bd57c169e17b660263cd53069291e`（这个也是实机 boot1 里那份，偏移 0x800 后面）。解出来放到仓库根目录，或者跑脚本时用 `-Preloader` 指定。
 
-我们从实机只读导出过全部 36 个 GPT 分区（跳过 userdata）加 boot1 的 preloader（`boot`、`recovery`、`super` 等），**这些镜像没有公开上传**，这个仓库里也没有。想要的话按 `docs/mtkclient.md` 从自己的机器上导就行，方法就是这里教的；校验记录在 `docs/verification.md`。
+我们从实机只读导出过全部 36 个 GPT 分区（跳过 userdata）加 boot1 的 preloader（`boot`、`recovery`、`super` 等）。**Release 里只放了 `boot`、`recovery` 和 preloader**，`super`、`lk` 这些没公开上传；想要完整的按 `docs/mtkclient.md` 从自己的机器上导就行，方法就是这里教的。
+
+Release：<https://github.com/XingXuanGENE/S17Promini-firmware-guide/releases/tag/v1.0-20260409_1113>
+
+Release 里的文件：
+
+- `boot.bin`：33,554,432 字节（`boot` 分区原样）
+- `recovery.bin`：33,554,432 字节（`recovery` 分区原样）
+- `preloader_raw.img`：235,688 字节（mtkclient 用这个）
+- `preloader_boot1.bin`：4,194,304 字节（boot1 原样，偏移 0x800 后面是 preloader_raw）
+- `preloader_emmc.img` / `preloader_ufs.img`：237,736 字节（`EMMC_BOOT` 头 + preloader_raw）
+- `SHA256SUMS.txt`：上面这些的校验值
+
+校验记录在 `docs/verification.md`。
 
 ## 机器本身
 
@@ -142,7 +155,7 @@ python mtk.py --preloader=preloader_raw.img script backup.script
 
 37 个 GPT 分区的偏移、大小和用途见 `docs/partitions.md`。
 
-我们导出来的是：boot、recovery、vendor_boot、logo、dtbo、lk、lk2、tee1、tee2、gz1、gz2、sspm_1、sspm_2、spmfw、md1img、vbmeta、vbmeta_system、vbmeta_vendor、gpt.bin、gpt_backup.bin，还有 boot1 里的 `preloader_boot1.bin` 和 `super`（system+vendor+product 都在里面）。这些文件没有公开上传。
+我们导出来的是：boot、recovery、vendor_boot、logo、dtbo、lk、lk2、tee1、tee2、gz1、gz2、sspm_1、sspm_2、spmfw、md1img、vbmeta、vbmeta_system、vbmeta_vendor、gpt.bin、gpt_backup.bin，还有 boot1 里的 `preloader_boot1.bin` 和 `super`（system+vendor+product 都在里面）。Release 里放了 `boot`、`recovery` 和 preloader，其余（`super`、`lk`、`vendor_boot`、`logo` 等）没有公开上传。
 
 没导出的：userdata（`--skip=userdata` 故意跳过）、cache、nvram、nvdata、nvcfg、proinfo、protect1/2、seccfg、sec1、frp、metadata、md_udc、otp、flashinfo、boot_para、para、expdb（设备自己的数据或每台不一样的）。我们抓的日志、请求响应里也没有把 IMEI、utdid、ME_ID、SOC_ID、EMMC CID 这些写进来。
 
@@ -152,6 +165,7 @@ python mtk.py --preloader=preloader_raw.img script backup.script
 
 - 官方 OTA 包：SHA-256 `48db95e402e08f7d30903f5999b82f8367b1a7c98eacae5bf5f95f37c82e7c6d`、MD5 `8c6c9263b6c2b0cf94deccf233e2d9d4`，下完自己对一遍
 - `preloader_raw.img`：235,688 字节，SHA-256 `884b5bba989fcd26a0d5b134926635f8cc1bd57c169e17b660263cd53069291e`
+- Release 里 `boot.bin`、`recovery.bin`、`preloader_*` 的校验值在 Release 的 `SHA256SUMS.txt` 里
 - 我们这边 dump 的哈希清单在 `docs/SHA256SUMS-backup-20261231.txt`（本地备份的，文件没上传）；自己导完可以用 `scripts/verify_sha256.py` 对一下
 
 ## 注意
@@ -160,7 +174,7 @@ python mtk.py --preloader=preloader_raw.img script backup.script
 - 没解锁 bootloader，没写过任何分区，备份都是只读的。BL 锁着的时候 fastboot 刷不了；解锁会清数据，没拿到完整原厂镜像之前也别回锁。
 - OTA 是 20251218_1820 到 20260409_1113 的增量包，别拿去刷别的版本。
 - 没有官网固件下载，公司也联系不上，包是它自己的更新服务器给的，备份是从手机里导的。
-- 固件版权归原厂所有；这个仓库里没有固件文件，只是记录和脚本。
+- 固件版权归原厂所有；仓库正文里没有固件文件，Release 里那三样（boot、recovery、preloader）也只是备份。
 
 ## 参考
 

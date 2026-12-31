@@ -51,7 +51,8 @@ Reset command was sent. Disconnect usb cable to power off.
 
 ## 哈希清单
 
-- `docs/SHA256SUMS-backup-20261231.txt`：我们这边 dump 的 `SHA256SUMS`，39 行（36 个分区 + gpt.bin + gpt_backup.bin + preloader_boot1.bin）。文件本身没公开上传。
+- `docs/SHA256SUMS-backup-20261231.txt`：我们这边 dump 的 `SHA256SUMS`，39 行（36 个分区 + gpt.bin + gpt_backup.bin + preloader_boot1.bin）。
+- Release 里的 `boot.bin`、`recovery.bin`、`preloader_*`：校验值在 Release 的 `SHA256SUMS.txt` 里。
 
 校验：
 
