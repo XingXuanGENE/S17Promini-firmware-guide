@@ -160,7 +160,7 @@ python mtk.py --preloader=preloader_raw.img script backup.script
 
 我们导出来的是：boot、recovery、vendor_boot、logo、dtbo、lk、lk2、tee1、tee2、gz1、gz2、sspm_1、sspm_2、spmfw、md1img、vbmeta、vbmeta_system、vbmeta_vendor、gpt.bin、gpt_backup.bin，还有 boot1 里的 `preloader_boot1.bin` 和 `super`（system+vendor+product 都在里面）。Release 里放了 `boot`、`recovery`、`lk` 和 preloader，其余（`super`、`dtbo`、`vendor_boot`、`logo` 等）没有公开上传。
 
-没导出的：userdata（`--skip=userdata` 故意跳过）、cache、nvram、nvdata、nvcfg、proinfo、protect1/2、seccfg、sec1、frp、metadata、md_udc、otp、flashinfo、boot_para、para、expdb（设备自己的数据或每台不一样的）。我们抓的日志、请求响应里也没有把 IMEI、utdid、ME_ID、SOC_ID、EMMC CID 这些写进来。
+没导的只有 userdata（`--skip=userdata` 故意跳过）。上面那 36 个 GPT 分区——包括 cache、nvram、nvdata、nvcfg、proinfo、protect1/2、seccfg、sec1、frp、metadata、md_udc、otp、flashinfo、boot_para、para、expdb——本地备份里全都有、`SHA256SUMS` 里也有它们的哈希，只是没公开上传：这些是设备自己的数据或每台不一样的。我们抓的日志、请求响应里也没有把 IMEI、utdid、ME_ID、SOC_ID、EMMC CID 这些写进来。
 
 另外 vendor_boot 64M 是全零的，这版 ROM 没用它；lk 和 lk2 一样，tee1/tee2、gz1/gz2、sspm_1/sspm_2 也都一样。
 

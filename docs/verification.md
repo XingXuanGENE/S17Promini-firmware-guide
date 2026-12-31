@@ -64,10 +64,10 @@ Get-FileHash .\boot.bin -Algorithm SHA256
 sha256sum -c SHA256SUMS.txt
 ```
 
-## 没备份、也没公开的
+## 没导的和没公开的
 
 - `userdata`：按 `--skip=userdata` 跳过了
-- `nvram`、`nvdata`、`nvcfg`、`proinfo`、`protect1`、`protect2`、`seccfg`、`sec1`、`frp`、`metadata`、`md_udc`、`otp`、`flashinfo`、`boot_para`、`para`、`expdb`、`cache`：设备自己的数据或每台不一样的，没放
+- 上面那 36 个 GPT 分区里的 `nvram`、`nvdata`、`nvcfg`、`proinfo`、`protect1`、`protect2`、`seccfg`、`sec1`、`frp`、`metadata`、`md_udc`、`otp`、`flashinfo`、`boot_para`、`para`、`expdb`、`cache` 都导了（本地备份和 `SHA256SUMS` 里都有），只是没公开上传：它们是设备自己的数据或每台不一样的
 - 抓包里的 IMEI、utdid，还有 ME_ID、SOC_ID、EMMC CID 这些，文档里都没有
 
 ## 复现
